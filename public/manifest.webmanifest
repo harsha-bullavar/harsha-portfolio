@@ -1,0 +1,10 @@
+{
+  "name": "Harsha Bullavar — Cybersecurity Portfolio",
+  "short_name": "Harsha Bullavar",
+  "description": "Portfolio of Harsha Bullavar, cybersecurity student and aspiring SOC analyst.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060d1b",
+  "theme_color": "#060d1b",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
