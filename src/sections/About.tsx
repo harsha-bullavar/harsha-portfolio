@@ -1,41 +1,56 @@
+import { Network, Radar, Shield } from "lucide-react";
 import { Reveal } from "../components/Reveal";
-import { Tilt } from "../components/Tilt";
-import { ScribbleUnderline } from "../components/Doodles";
-import { Shield, Search, Database } from "lucide-react";
 
-const FOCUS = [
-  { icon: Shield, title: "SOC Operations", text: "Monitoring and triage" },
-  { icon: Search, title: "Blue Team & DFIR", text: "Defence, forensics, incident response" },
-  { icon: Database, title: "Foundations", text: "C, Python, SQL, web development" },
+const LEARNING_INTERESTS = [
+  { icon: Shield, title: "Information security", text: "Learning security fundamentals and ways to protect digital systems." },
+  { icon: Network, title: "Network security", text: "Exploring how networks communicate and how their environments can be secured." },
+  { icon: Radar, title: "SOC & incident response", text: "Building familiarity with alert triage, digital forensics and incident response." },
 ];
 
 export function About() {
   return (
-    <section id="about" className="relative px-6 py-20 md:px-12">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 md:grid-cols-2">
-        <Reveal>
-          <p className="font-display text-sm font-extrabold uppercase tracking-widest text-(--color-accent)">&#9673; About Me</p>
-          <h2 className="relative mt-2 inline-block font-display text-3xl font-extrabold tracking-tight md:text-4xl">
-            Hi, I&rsquo;m Harsha &mdash; I&rsquo;m learning to protect systems.
-            <ScribbleUnderline className="absolute -bottom-2 left-0 h-3 w-full text-(--color-violet)" />
-          </h2>
-          <p className="mt-6 max-w-lg text-(--color-ink)/85">
-            I&rsquo;m an Information Security student at GM University, pursuing Computer Science Engineering with a focus on Cybersecurity.
-            I have a solid foundation in C, Python, SQL and web development, and I love learning about network security and system protection.
-            Right now I&rsquo;m strengthening my skills through continuous learning and academic projects.
-            I&rsquo;m especially drawn to SOC operations, Blue Team security, and Digital Forensics &amp; Incident Response (DFIR).
-          </p>
-        </Reveal>
-        <div className="grid gap-4">
-          {FOCUS.map(({ icon: Icon, title, text }, i) => (
-            <Reveal key={title} delay={i * 0.1}>
-              <Tilt className="flex items-center gap-4 rounded-2xl border-2 border-dashed border-(--color-ink)/15 bg-(--color-canvas-raised) p-5 shadow-[4px_5px_0_0_var(--color-shadow)] hover:border-(--color-accent)/60">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-(--color-accent) text-(--color-canvas)"><Icon size={20} /></span>
-                <div><p className="font-display font-extrabold">{title}</p><p className="text-sm text-(--color-ink)/70">{text}</p></div>
-              </Tilt>
-            </Reveal>
-          ))}
+    <section id="about" className="relative isolate overflow-hidden bg-(--color-background-secondary) px-6 py-20 md:px-12 md:py-24">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-1/4 h-96 w-96 rounded-full bg-(--color-accent)/10 blur-3xl" />
+      <div className="relative mx-auto grid max-w-6xl items-start gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-14 lg:gap-16">
+        <div className="max-w-2xl md:pt-2">
+          <Reveal>
+            <p className="section-label">ABOUT ME</p>
+            <h2 className="section-title">A Little About Me.</h2>
+            <p className="mt-6 max-w-xl text-base leading-8 text-(--color-text-secondary)">
+              I&apos;m Harsha Bullavar, an engineering student with a strong interest in technology, software development and problem-solving. I enjoy exploring how things work, learning new technologies and turning ideas into practical solutions.
+            </p>
+            <p className="mt-4 max-w-xl text-base leading-8 text-(--color-text-secondary)">
+              My journey is about continuous learning, experimenting with new concepts and improving my technical skills. I&apos;m looking forward to building meaningful projects and growing as a developer.
+            </p>
+          </Reveal>
         </div>
+        <Reveal delay={0.12} className="w-full">
+          <aside className="relative mx-auto w-full max-w-xl overflow-hidden rounded-3xl border border-(--color-border)/80 bg-gradient-to-br from-(--color-card) via-(--color-canvas-raised) to-(--color-canvas) p-6 shadow-[0_20px_56px_rgba(3,10,26,0.26)] sm:p-8">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-(--color-accent)/12 blur-3xl" />
+            <div className="relative">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.16em] text-(--color-accent-soft)">LEARNING INTERESTS</p>
+                <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-(--color-ink)">Currently Exploring.</h3>
+                <p className="mt-2 text-sm leading-6 text-(--color-text-secondary)">
+                  Areas I&apos;m learning about and building familiarity with.
+                </p>
+              </div>
+              <div className="mt-6">
+                {LEARNING_INTERESTS.map(({ icon: Icon, title, text }, index) => (
+                  <div key={title} className={`flex gap-4 py-4 first:pt-0 last:pb-0 ${index > 0 ? "border-t border-(--color-border)/70" : ""}`}>
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-(--color-accent)/10 text-(--color-accent-soft)">
+                      <Icon size={18} strokeWidth={1.7} />
+                    </span>
+                    <div className="min-w-0 flex-1 pt-0.5">
+                      <h4 className="text-sm font-semibold text-(--color-ink)">{title}</h4>
+                      <p className="mt-1 text-sm leading-6 text-(--color-text-secondary)">{text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </aside>
+        </Reveal>
       </div>
     </section>
   );

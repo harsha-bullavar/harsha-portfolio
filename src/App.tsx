@@ -1,43 +1,42 @@
-import { useEffect } from "react";
-import { Cursor } from "./components/Cursor";
-import { CornerMarks } from "./components/CornerMarks";
+import { useEffect, useState } from "react";
 import { Nav } from "./sections/Nav";
 import { Hero } from "./sections/Hero";
-import { Education } from "./sections/Education";
-import { Particles } from "./components/Particles";
-import { Skills } from "./sections/Skills";
 import { About } from "./sections/About";
+import { Skills } from "./sections/Skills";
+import { Projects } from "./sections/Projects";
+import { Certifications } from "./sections/Certifications";
+import { Education } from "./sections/Education";
+import { Contact } from "./sections/Contact";
 import { Footer } from "./sections/Footer";
+import { WelcomeIntro } from "./components/WelcomeIntro";
 import { initLenis } from "./lib/lenis";
-import { WavyDivider } from "./components/Doodles";
-
-function Divider({ color }: { color: string }) {
-  return (
-    <div className="px-6 md:px-12">
-      <WavyDivider className="mx-auto h-6 w-full max-w-6xl" color={color} />
-    </div>
-  );
-}
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState(false);
+
   useEffect(() => {
-    const lenis = initLenis();
-    return () => lenis.destroy();
+    if (sessionStorage.getItem("harsha-welcome-seen") === "true") return;
+    sessionStorage.setItem("harsha-welcome-seen", "true");
+    setShowIntro(true);
+  }, []);
+
+  useEffect(() => {
+    const cleanupLenis = initLenis();
+    return () => cleanupLenis?.();
   }, []);
 
   return (
     <>
-      <Cursor />
-      <CornerMarks />
+      {showIntro && <WelcomeIntro onComplete={() => setShowIntro(false)} />}
       <Nav />
       <main>
         <Hero />
-        <Divider color="var(--color-violet)" />
         <About />
-        <Divider color="var(--color-coral)" />
         <Skills />
-        <Divider color="var(--color-cyan)" />
+        <Projects />
+        <Certifications />
         <Education />
+        <Contact />
       </main>
       <Footer />
     </>

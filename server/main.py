@@ -130,8 +130,12 @@ def spa_fallback(full_path: str):
     """Serve dist/index.html for any non-/api route so client-side routing works."""
     if full_path.startswith("api/"):
         return JSONResponse({"detail": "not found"}, status_code=404)
-    candidate = _DIST / full_path
-    if full_path and candidate.is_file():
+    candidate = (_DIST / full_path).resolve()
+    try:
+        candidate.relative_to(_DIST.resolve())
+    except ValueError:
+        candidate = None
+    if full_path and candidate is not None and candidate.is_file():
         return FileResponse(candidate)
     index = _DIST / "index.html"
     if index.is_file():

@@ -1,69 +1,219 @@
-import { useEffect, useState } from "react";
-import { motion, useScroll, useMotionValueEvent } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 const LINKS = [
   { label: "Home", id: "top" },
   { label: "About", id: "about" },
   { label: "Skills", id: "skills" },
+  { label: "Projects", id: "projects" },
+  { label: "Certifications", id: "certifications" },
   { label: "Education", id: "education" },
   { label: "Contact", id: "contact" },
 ];
 
 export function Nav() {
-  const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState("top");
   const [open, setOpen] = useState(false);
-
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setHidden(y > prev && y > 120);
-  });
+  const reduceMotion = useReducedMotion();
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    const obs = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    LINKS.forEach((l) => { const el = document.getElementById(l.id); if (el) obs.observe(el); });
-    return () => obs.disconnect();
+    let frame = 0;
+
+    const updateActiveSection = () => {
+      frame = 0;
+      const marker = window.scrollY + Math.min(window.innerHeight * 0.35, 280);
+      let current = "top";
+
+      LINKS.forEach(({ id }) => {
+        const section = document.getElementById(id);
+        if (section && section.offsetTop <= marker) current = id;
+      });
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = "contact";
+      }
+
+      setActive(current);
+    };
+
+    const handleScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (open && headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    window.requestAnimationFrame(() => firstMobileLinkRef.current?.focus());
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnDesktopResize = () => {
+      if (window.matchMedia("(min-width: 1024px)").matches) setOpen(false);
+    };
+    window.addEventListener("resize", closeOnDesktopResize);
+    return () => window.removeEventListener("resize", closeOnDesktopResize);
+  }, [open]);
+
+  const closeMenu = () => setOpen(false);
+
   return (
-    <motion.header
-      animate={{ y: hidden && !open ? "-110%" : 0 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-0 left-0 right-0 z-40 bg-(--color-canvas)/70 px-6 py-4 backdrop-blur-md md:px-12"
+    <header
+      ref={headerRef}
+      className="fixed inset-x-0 top-0 z-50 h-[72px] border-b border-(--color-border)/75 bg-(--color-canvas)/90 px-4 shadow-[0_8px_30px_rgba(4,9,20,0.12)] backdrop-blur-xl sm:px-6 md:px-12"
     >
-      <div className="flex items-center justify-between">
-        <a href="#top" data-cursor="grow" className="font-display text-xl font-extrabold tracking-tight">
-          HARSHA<span className="text-(--color-accent)">.</span>
+      <div className="mx-auto flex max-w-6xl items-center justify-between">
+        <a
+          href="#top"
+          onClick={closeMenu}
+          className="flex h-[72px] items-center font-display text-lg font-bold tracking-[0.08em] text-(--color-ink)"
+          aria-label="Harsha, home"
+        >
+          HARSHA<span className="text-[#3478F6]">.</span>
         </a>
-        <nav className="hidden items-center gap-8 md:flex">
-          {LINKS.map((l) => (
-            <a key={l.id} href={`#${l.id}`} data-cursor="grow"
-              className={`relative text-sm font-medium transition-colors hover:text-(--color-accent) ${active === l.id ? "text-(--color-accent)" : "text-(--color-ink)/80"}`}>
-              {l.label}
-              {active === l.id && (
-                <motion.span layoutId="nav-active" className="absolute -bottom-2 left-0 h-0.5 w-full rounded bg-(--color-accent)" />
-              )}
+        <nav aria-label="Main navigation" className="hidden h-[72px] items-center gap-7 lg:flex">
+          {LINKS.map(({ label, id }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? "location" : undefined}
+              className={`relative flex h-full items-center text-xs font-semibold tracking-[0.01em] transition-colors duration-200 hover:text-[#60A5FA] ${
+                active === id ? "text-[#60A5FA]" : "text-(--color-text-secondary)"
+              }`}
+            >
+              {label}
+              <span
+                aria-hidden="true"
+                className={`absolute inset-x-0 bottom-0 h-[2px] origin-center bg-[#3478F6] transition-transform duration-200 ${
+                  active === id ? "scale-x-100" : "scale-x-0"
+                }`}
+              />
             </a>
           ))}
         </nav>
-        <button onClick={() => setOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={open}
-          className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-dashed border-(--color-ink)/25 md:hidden">
-          {open ? <X size={18} /> : <Menu size={18} />}
+        <button
+          ref={menuButtonRef}
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-(--color-border) bg-(--color-card)/50 text-(--color-ink) transition-colors duration-200 hover:border-[#3478F6] lg:hidden"
+        >
+          <span className="relative block h-5 w-5" aria-hidden="true">
+            <span
+              className={`absolute left-0.5 top-[4px] h-[2px] w-[15px] rounded-full bg-current transition-[transform,top] duration-200 ${
+                open ? "top-[9px] rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`absolute left-0.5 top-[9px] h-[2px] w-[15px] rounded-full bg-current transition-opacity duration-150 ${
+                open ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <span
+              className={`absolute left-0.5 top-[14px] h-[2px] w-[15px] rounded-full bg-current transition-[transform,top] duration-200 ${
+                open ? "top-[9px] -rotate-45" : ""
+              }`}
+            />
+          </span>
         </button>
       </div>
-      {open && (
-        <nav className="mt-4 flex flex-col gap-4 pb-2 md:hidden">
-          {LINKS.map((l) => (
-            <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)}
-              className={active === l.id ? "text-(--color-accent)" : "text-(--color-ink)/80"}>{l.label}</a>
-          ))}
-        </nav>
-      )}
-    </motion.header>
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Close navigation menu"
+              initial={reduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.18 }}
+              onClick={closeMenu}
+              className="fixed inset-x-0 bottom-0 top-[72px] z-[40] h-[calc(100vh-72px)] w-full cursor-default bg-[#050a14]/55 backdrop-blur-[2px] lg:hidden"
+            />
+            <motion.nav
+              id="mobile-navigation"
+              aria-label="Mobile navigation"
+              initial={reduceMotion ? false : { opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeOut" }}
+              className="absolute left-0 right-0 top-[72px] z-[41] max-h-[calc(100vh-72px)] overflow-y-auto border-b border-(--color-border) bg-(--color-canvas)/98 px-4 py-3 shadow-[0_24px_50px_rgba(4,9,20,0.38)] backdrop-blur-xl sm:px-6 lg:hidden"
+            >
+              <div className="mx-auto flex max-w-6xl flex-col gap-1">
+                {LINKS.map(({ label, id }, index) => (
+                  <a
+                    key={id}
+                    ref={index === 0 ? firstMobileLinkRef : undefined}
+                    href={`#${id}`}
+                    onClick={closeMenu}
+                    aria-current={active === id ? "location" : undefined}
+                    className={`flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-semibold transition-colors duration-200 hover:bg-(--color-elevated)/75 ${
+                      active === id
+                        ? "bg-(--color-accent)/10 text-[#60A5FA]"
+                        : "text-(--color-text-secondary)"
+                    }`}
+                  >
+                    {label}
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 w-1.5 rounded-full bg-[#3478F6] transition-opacity ${
+                        active === id ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                  </a>
+                ))}
+              </div>
+            </motion.nav>
+          </>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }

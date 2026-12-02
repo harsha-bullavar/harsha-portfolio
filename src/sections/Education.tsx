@@ -1,40 +1,28 @@
-import { useRef } from "react";
-import { motion, useScroll, useSpring } from "motion/react";
 import { GraduationCap } from "lucide-react";
 import { Reveal } from "../components/Reveal";
-import { Tilt } from "../components/Tilt";
-import { ScribbleUnderline } from "../components/Doodles";
-
-const EDU = [
-  { school: "GM Institute of Technology", degree: "Bachelor of Technology, Computer Science Engineering (Cybersecurity)", when: "September 2024" },
-  { school: "Sri Taralabalu Jagadguru College of Physical Education, Davangere", degree: "PUC, PCMB", when: "June 2022 – February 2024" },
-];
+import { educationEntries } from "../data/portfolio";
 
 export function Education() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 60%"] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   return (
-    <section id="education" className="relative px-6 py-20 md:px-12">
-      <div className="mx-auto max-w-3xl">
+    <section id="education" className="px-6 py-20 md:px-12 md:py-24">
+      <div className="mx-auto max-w-6xl">
         <Reveal>
-          <p className="font-display text-sm font-extrabold uppercase tracking-widest text-(--color-accent)">&#9673; Education</p>
-          <h2 className="relative mt-2 inline-block font-display text-3xl font-extrabold tracking-tight md:text-4xl">
-            Where I&rsquo;ve studied
-            <ScribbleUnderline className="absolute -bottom-2 left-0 h-3 w-full text-(--color-violet)" />
-          </h2>
+          <p className="section-label">EDUCATION</p>
+          <h2 className="section-title">Learning, at every stage.</h2>
         </Reveal>
-        <div ref={ref} className="relative mt-12 space-y-8 pl-10">
-          <div className="absolute left-[15px] top-0 h-full w-0.5 bg-(--color-ink)/10" />
-          <motion.div style={{ scaleY, transformOrigin: "top" }} className="absolute left-[15px] top-0 h-full w-0.5 bg-(--color-accent) shadow-[0_0_12px_var(--color-accent)]" />
-          {EDU.map((e, i) => (
-            <Reveal key={e.school} delay={i * 0.1} className="relative">
-              <span className="absolute -left-10 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-(--color-accent) text-(--color-canvas)"><GraduationCap size={16} /></span>
-              <Tilt className="rounded-2xl border-2 border-dashed border-(--color-ink)/15 bg-(--color-canvas-raised) p-6 shadow-[4px_5px_0_0_var(--color-shadow)] hover:border-(--color-accent)/60">
-                <p className="font-display text-lg font-extrabold">{e.school}</p>
-                <p className="mt-1 text-(--color-ink)/80">{e.degree}</p>
-                <p className="mt-2 text-sm font-semibold text-(--color-accent)">{e.when}</p>
-              </Tilt>
+        <div className="relative mt-10 space-y-4 before:absolute before:bottom-8 before:left-[19px] before:top-8 before:w-px before:bg-(--color-border)">
+          {educationEntries.map((entry, index) => (
+            <Reveal key={entry.institution} delay={index * 0.08} className="relative pl-12">
+              <span className="absolute left-0 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-(--color-border) bg-(--color-card) text-(--color-accent-soft)">
+                <GraduationCap size={19} />
+              </span>
+              <article className="surface-card">
+                <p className="text-xs font-semibold tracking-wide text-(--color-accent-soft)">{entry.duration}</p>
+                <h3 className="mt-2 font-display text-lg font-semibold text-(--color-ink)">{entry.institution}</h3>
+                <p className="mt-1 text-sm text-(--color-text-secondary)">{entry.qualification}</p>
+                <p className="mt-1 text-sm text-(--color-text-secondary)">{entry.branch}</p>
+                {entry.academicDetails && <p className="mt-3 text-sm leading-6 text-(--color-text-secondary)">{entry.academicDetails}</p>}
+              </article>
             </Reveal>
           ))}
         </div>

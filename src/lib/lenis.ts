@@ -4,7 +4,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function initLenis() {
+export function initLenis(): (() => void) | null {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
+
   const lenis = new Lenis({
     lerp: 0.1,
     wheelMultiplier: 1,
@@ -12,8 +14,12 @@ export function initLenis() {
   });
 
   lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  const tick = (time: number) => lenis.raf(time * 1000);
+  gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
 
-  return lenis;
+  return () => {
+    gsap.ticker.remove(tick);
+    lenis.destroy();
+  };
 }
