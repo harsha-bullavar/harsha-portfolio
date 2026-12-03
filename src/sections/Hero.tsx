@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowRight, Circle, Download } from "lucide-react";
-import { Shield3D } from "../components/Shield3D";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
@@ -41,8 +40,14 @@ export function Hero() {
         <motion.div initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: reduceMotion ? 0 : 0.8, delay: reduceMotion ? 0 : 0.2 }}
           className="relative flex justify-center lg:justify-end">
-          <div className="hero-visual-frame" aria-hidden="true" />
-          <Shield3D />
+          <div className="cyber-avatar" aria-label="Illustration of Harsha as a cyber engineer">
+            <img
+              src="/hero/neon-cyber-avatar.png?v=2"
+              alt=""
+              className="cyber-avatar-image"
+              fetchPriority="high"
+            />
+          </div>
         </motion.div>
       </div>
       <a href="#about" className="absolute bottom-7 left-1/2 flex -translate-x-1/2 items-center gap-2 text-xs text-(--color-text-secondary) transition-colors hover:text-(--color-accent-soft)">
