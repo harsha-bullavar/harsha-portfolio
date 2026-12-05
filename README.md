@@ -47,8 +47,8 @@ A modern, responsive personal portfolio showcasing my background, technical inte
 ### Installation
 
 ```bash
-git clone <your-repository-url>
-cd <your-project-folder>
+git clone https://github.com/harsha-bullavar/harsha-portfolio.git
+cd harsha-portfolio
 pnpm install
 ```
 
