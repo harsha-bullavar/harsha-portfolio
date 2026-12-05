@@ -1,0 +1,22 @@
+
+# Harsha Bullavar
+
+> Official personal portfolio of Harsha Bullavar, an engineering student interested in software development, cybersecurity and information security.
+
+## About
+Harsha Bullavar is an engineering student exploring software development, information security, network security and defensive security.
+
+## Official Website
+- https://harsha-portfolio-seven-rho.vercel.app/
+
+## Professional Profiles
+- LinkedIn: https://in.linkedin.com/in/harsha-bullavar
+- GitHub: https://github.com/Harry75736
+
+## Portfolio Sections
+- About: Personal introduction and background
+- Skills: Technical skills and tools
+- Projects: Personal and academic projects
+- Certifications: Verified certifications
+- Education: Academic background
+- Contact: Professional contact information
