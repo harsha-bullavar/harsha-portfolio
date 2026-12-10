@@ -91,11 +91,8 @@ export function Projects() {
     <section id="projects" className="px-6 py-20 md:px-12 md:py-24">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <p className="section-label">SELECTED WORK</p>
-          <h2 className="section-title">Projects</h2>
-          <p className="section-subtitle">
-            Made with curiosity.
-          </p>
+          <p className="section-label">PROJECTS</p>
+          <h2 className="section-title">Made With Curiosity</h2>
         </Reveal>
 
         {projects.length === 0 ? (
