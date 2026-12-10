@@ -37,7 +37,6 @@ export const projects: Project[] = [
       "Light and dark themes",
       "Responsive interface",
     ],
-    image: "/projects/ecotrack-2.png",
     githubUrl: "https://github.com/harsha-bullavar/Eco-Track",
   },
 ];

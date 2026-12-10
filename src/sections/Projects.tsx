@@ -1,35 +1,33 @@
-import { useState } from "react";
-import { ArrowUpRight, Code2, FolderGit2, Github, Image as ImageIcon } from "lucide-react";
+import { ArrowUpRight, FolderGit2, Github } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { projects } from "../data/projects";
 
-function ProjectPreview({ title, image }: { title: string; image?: string }) {
-  const [imageFailed, setImageFailed] = useState(false);
-
-  if (!image || imageFailed) {
-    return (
-      <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden border-b border-(--color-border) bg-[#0b1425]">
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(rgba(96,165,250,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(96,165,250,0.045)_1px,transparent_1px)] bg-size-[28px_28px]" />
-        <div aria-hidden="true" className="absolute h-36 w-36 rounded-full bg-(--color-accent)/10 blur-3xl" />
-        <div className="relative flex flex-col items-center gap-3 text-(--color-text-secondary)">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-(--color-border) bg-(--color-card) text-(--color-accent-soft)">
-            {imageFailed ? <ImageIcon size={23} strokeWidth={1.5} /> : <Code2 size={23} strokeWidth={1.5} />}
-          </span>
-          <span className="text-xs tracking-wide">{imageFailed ? "Preview unavailable" : "Project preview"}</span>
-        </div>
-      </div>
-    );
-  }
-
+function ProjectPreview({
+  title,
+  category,
+  description,
+}: {
+  title: string;
+  category?: string;
+  description: string;
+}) {
   return (
-    <div className="aspect-[16/9] overflow-hidden border-b border-(--color-border) bg-(--color-background-secondary)">
-      <img
-        src={image}
-        alt={`${title} project preview`}
-        loading="lazy"
-        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-        onError={() => setImageFailed(true)}
-      />
+    <div className="relative flex min-h-52 items-end overflow-hidden border-b border-(--color-border) bg-[linear-gradient(135deg,var(--color-elevated),var(--color-background-secondary))] p-5 sm:p-6">
+      <div aria-hidden="true" className="absolute right-0 top-0 h-32 w-32 rounded-full border border-(--color-accent)/10 translate-x-1/3 -translate-y-1/3" />
+      <div aria-hidden="true" className="absolute right-8 top-8 h-16 w-16 rounded-full border border-(--color-accent)/10" />
+      <div className="relative max-w-xl">
+        {category && (
+          <p className="mb-3 text-[0.68rem] font-semibold tracking-[0.13em] text-(--color-accent-soft)">
+            {category.toUpperCase()}
+          </p>
+        )}
+        <h3 className="font-display text-2xl font-semibold tracking-tight text-(--color-ink) sm:text-3xl">
+          {title}
+        </h3>
+        <p className="mt-3 text-sm leading-7 text-(--color-text-secondary)">
+          {description}
+        </p>
+      </div>
     </div>
   );
 }
@@ -38,17 +36,8 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
   return (
     <Reveal delay={Math.min(index, 3) * 0.06}>
       <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-(--color-border) bg-(--color-card) shadow-[0_12px_36px_rgba(1,7,19,0.16)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-(--color-accent)/55 hover:shadow-[0_20px_44px_rgba(22,67,145,0.2)]">
-        <ProjectPreview title={project.title} image={project.image} />
+        <ProjectPreview title={project.title} category={project.category} description={project.description} />
         <div className="flex flex-1 flex-col p-5 sm:p-6">
-          {project.category && (
-            <p className="mb-2 text-[0.68rem] font-semibold tracking-[0.13em] text-(--color-accent-soft)">
-              {project.category.toUpperCase()}
-            </p>
-          )}
-          <h3 className="font-display text-xl font-semibold tracking-tight text-(--color-ink) sm:text-2xl">
-            {project.title}
-          </h3>
-          <p className="mt-3 text-sm leading-7 text-(--color-text-secondary)">{project.description}</p>
           {project.highlights && project.highlights.length > 0 && (
             <ul aria-label="Key highlights" className="mt-4 flex flex-wrap gap-2">
               {project.highlights.map((highlight) => (
