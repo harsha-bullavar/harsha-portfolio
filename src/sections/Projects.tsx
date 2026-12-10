@@ -40,10 +40,24 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
       <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-(--color-border) bg-(--color-card) shadow-[0_12px_36px_rgba(1,7,19,0.16)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-(--color-accent)/55 hover:shadow-[0_20px_44px_rgba(22,67,145,0.2)]">
         <ProjectPreview title={project.title} image={project.image} />
         <div className="flex flex-1 flex-col p-5 sm:p-6">
+          {project.category && (
+            <p className="mb-2 text-[0.68rem] font-semibold tracking-[0.13em] text-(--color-accent-soft)">
+              {project.category.toUpperCase()}
+            </p>
+          )}
           <h3 className="font-display text-xl font-semibold tracking-tight text-(--color-ink) sm:text-2xl">
             {project.title}
           </h3>
           <p className="mt-3 text-sm leading-7 text-(--color-text-secondary)">{project.description}</p>
+          {project.highlights && project.highlights.length > 0 && (
+            <ul aria-label="Key highlights" className="mt-4 flex flex-wrap gap-2">
+              {project.highlights.map((highlight) => (
+                <li key={highlight} className="rounded-md border border-(--color-accent)/20 bg-(--color-accent)/5 px-2.5 py-1 text-[0.68rem] font-medium text-(--color-text-secondary)">
+                  {highlight}
+                </li>
+              ))}
+            </ul>
+          )}
           {project.technologies.length > 0 && (
             <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-2">
               {project.technologies.map((technology) => (
@@ -62,7 +76,7 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
                   rel="noopener noreferrer"
                   className="inline-flex min-h-8 items-center gap-2 text-sm font-medium text-(--color-text-secondary) transition-colors hover:text-(--color-accent-soft)"
                 >
-                  <Github size={16} /> GitHub <ArrowUpRight size={14} />
+                  <Github size={16} /> View Source Code <ArrowUpRight size={14} />
                 </a>
               )}
               {project.liveUrl && (
