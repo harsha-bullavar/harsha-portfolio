@@ -92,9 +92,9 @@ export function Projects() {
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="section-label">SELECTED WORK</p>
-          <h2 className="section-title">Projects that showcase my thinking.</h2>
+          <h2 className="section-title">Projects</h2>
           <p className="section-subtitle">
-            A collection of things I&apos;m building, experimenting with and learning along the way.
+            Made with curiosity.
           </p>
         </Reveal>
 
