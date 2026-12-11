@@ -5,10 +5,6 @@ import { projects, type Project } from "../data/projects";
 
 const categories = [...new Set(projects.flatMap(({ category }) => category ? [category] : []))];
 
-function projectImageUrl(project: Project, file: string) {
-  return `${import.meta.env.BASE_URL}projects/${project.id}/${file}`;
-}
-
 function ProjectPreview({ title, subtitle, category, description }: Project) {
   return (
     <div className="relative flex min-h-52 items-end overflow-hidden border-b border-(--color-border) bg-[linear-gradient(135deg,var(--color-elevated),var(--color-background-secondary))] p-5 sm:p-6">
@@ -38,16 +34,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <Reveal delay={Math.min(index, 3) * 0.06}>
       <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-(--color-border) bg-(--color-card) shadow-[0_12px_36px_rgba(1,7,19,0.16)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-(--color-accent)/55 hover:shadow-[0_20px_44px_rgba(22,67,145,0.2)]">
-        {project.image && (
-          <img
-            src={projectImageUrl(project, project.image.file)}
-            alt={project.image.label}
-            width={1920}
-            height={1200}
-            loading="lazy"
-            className="block h-auto w-full border-b border-(--color-border)"
-          />
-        )}
         <ProjectPreview {...project} />
         <div className="flex flex-1 flex-col p-5 sm:p-6">
           {project.highlights && project.highlights.length > 0 && (
@@ -67,27 +53,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 </li>
               ))}
             </ul>
-          )}
-          {project.screenshots && project.screenshots.length > 0 && (
-            <details className="mt-5 text-sm text-(--color-text-secondary)">
-              <summary className="w-fit cursor-pointer font-medium hover:text-(--color-accent-soft)">
-                More screenshots
-              </summary>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                {project.screenshots.map(({ file, label }) => (
-                  <li key={file}>
-                    <a
-                      href={projectImageUrl(project, file)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-4 hover:text-(--color-accent-soft)"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
           )}
           {(project.githubUrl || project.liveUrl) && (
             <div className="mt-auto flex flex-wrap gap-x-5 gap-y-3 border-t border-(--color-border) pt-5 sm:mt-6">

@@ -6,8 +6,6 @@ export type Project = {
   description: string;
   technologies: string[];
   highlights?: string[];
-  image?: { file: string; label: string };
-  screenshots?: { file: string; label: string }[];
   githubUrl?: string;
   githubLabel?: string;
   liveUrl?: string;
@@ -30,16 +28,6 @@ export const projects: Project[] = [
       "CSV and JSON report exports",
     ],
     technologies: ["Python", "FastAPI", "React", "TypeScript", "Tailwind CSS", "Pandas", "Recharts", "Vite"],
-    image: { file: "overview.png", label: "SENTINEL dashboard overview" },
-    screenshots: [
-      { file: "log-explorer.png", label: "Log explorer" },
-      { file: "threat-detection.png", label: "Threat detection" },
-      { file: "security-alerts.png", label: "Security alerts" },
-      { file: "alert-investigation.png", label: "Alert investigation" },
-      { file: "ip-analysis.png", label: "Source IP analysis" },
-      { file: "reports.png", label: "Reports" },
-      { file: "settings.png", label: "Settings" },
-    ],
     githubUrl: "https://github.com/harsha-bullavar/sentinel-security",
     githubLabel: "View on GitHub",
   },
