@@ -6,7 +6,7 @@
 
 I'm Harsha Bullavar, a Computer Science Engineering student specializing in Information Security at GM University. I build tools for investigating suspicious sign-ins and full-stack applications that make data easier to understand. My goal is to work in security operations.
 
-![Desktop homepage with Harsha's portrait, career interests and links to projects, CV and contact](docs/screenshots/desktop-hero.jpg)
+![Desktop homepage with Harsha wearing sunglasses and a yellow shirt, his career interests and links to projects, CV and contact](docs/screenshots/desktop-hero.jpg)
 
 ## Portfolio overview
 
