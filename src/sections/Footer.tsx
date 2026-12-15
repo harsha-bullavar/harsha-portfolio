@@ -12,9 +12,6 @@ export function Footer() {
           </div>
         </div>
         <nav aria-label="Footer">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#journey">Journey</a>
           <a href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
         </nav>
       </div>
