@@ -1,9 +1,22 @@
+﻿import { ArrowUp } from "lucide-react";
+
 export function Footer() {
   return (
-    <footer className="border-t border-(--color-border)/70 bg-(--color-canvas)/90 px-6 py-6 md:px-12">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 text-xs text-(--color-text-secondary) sm:flex-row sm:items-center sm:justify-between">
-        <p>Designed &amp; built by Harsha Bullavar</p>
-        <p>&copy; {new Date().getFullYear()} Harsha Bullavar. All rights reserved.</p>
+    <footer className="site-footer">
+      <div>
+        <div className="footer-signature">
+          <span className="monogram" aria-hidden="true">HB</span>
+          <div>
+            <p>Designed &amp; built by Harsha Bullavar</p>
+            <small>© {new Date().getFullYear()} Harsha Bullavar. All rights reserved.</small>
+          </div>
+        </div>
+        <nav aria-label="Footer">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#journey">Journey</a>
+          <a href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
+        </nav>
       </div>
     </footer>
   );

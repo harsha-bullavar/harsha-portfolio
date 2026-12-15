@@ -1,78 +1,47 @@
-import { Award, ExternalLink } from "lucide-react";
+﻿import { ExternalLink } from "lucide-react";
 import { Reveal } from "../components/Reveal";
+import { CERTIFICATIONS, type Certification } from "../data/certifications";
 
-type Certification = {
-  title: string;
-  organization: string;
-  date: string;
-  credentialUrl?: string;
-  image?: string;
-};
-
-const CERTIFICATIONS: Certification[] = [
-  {
-    title: "CodeClash Hackathon 2025 — Certificate of Participation",
-    organization: "GeeksforGeeks",
-    date: "October 13, 2025 · GM University Campus",
-    credentialUrl: "/certifications/Harsha-BR-GFG-CodeClash-2025.pdf",
-  },
-  {
-    title: "Ideathon 2025 — National Level Idea Pitching Contest",
-    organization: "Bangalore Institute of Technology",
-    date: "September 29, 2025",
-    credentialUrl: "/certifications/Harsha-BR-BIT-Ideathon-2025.pdf",
-  },
-  {
-    title: "Digital Essentials — Mastering Everyday Tech Tools",
-    organization: "GM University",
-    date: "Semester 2 · Academic Year 2024–25",
-    credentialUrl: "/certifications/Digital-Essentials-Mastering-Everyday-Tech-Tools.pdf",
-  },
-  {
-    title: "IDEA Hackathon — Ayush Habba 2026",
-    organization: "GM University · Ayush Habba 2026 Committee",
-    date: "January 31–February 1, 2026 · Mangalore",
-    credentialUrl: "/certifications/Harsha-BR-Ayush-Habba-IDEA-Hackathon-2026.pdf",
-  },
-];
-
-export function Certifications() {
+function CredentialCard({ record }: { record: Certification }) {
   return (
-    <section id="certifications" className="bg-(--color-background-secondary) px-6 py-20 md:px-12 md:py-24">
+    <article className="surface-card flex h-full flex-col gap-4">
+      <a className="credential-preview" href={record.credentialUrl} target="_blank" rel="noopener noreferrer"
+        aria-label={`View credential: ${record.title} (PDF, new tab)`}>
+        <img loading="lazy" decoding="async" src={record.image ?? record.credentialUrl.replace(/\.pdf$/i, ".jpg")}
+          alt={`${record.title} certificate`} />
+        <span>View credential <ExternalLink size={15} aria-hidden="true" /></span>
+      </a>
+      <div>
+        <p className="journey-label">{record.kind}</p>
+        <h3 className="mt-2 font-display text-xl font-semibold leading-snug">{record.title}</h3>
+        <p className="mt-3 text-sm leading-6">{record.organization}</p>
+        <p className="mt-1 text-sm leading-6 text-(--color-text-secondary)">{record.date}</p>
+      </div>
+    </article>
+  );
+}
+
+function Credentials({ courses }: { courses: boolean }) {
+  const id = courses ? "certifications" : "achievements";
+  const records = CERTIFICATIONS.filter(c => (c.kind === "Course completion") === courses);
+  return (
+    <section id={id} className={courses ? "section-space section-tint" : "section-space"} aria-labelledby={id + "-title"}>
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <p className="section-label">CERTIFICATIONS</p>
-          <h2 className="section-title">Learning, one step at a time.</h2>
+          <p className="section-label">{courses ? "CERTIFICATIONS" : "ACHIEVEMENTS"}</p>
+          <h2 className="section-title" id={id + "-title"}>{courses ? "Course certificates" : "Hackathons & competitions"}</h2>
         </Reveal>
-        {CERTIFICATIONS.length === 0 ? (
-          <Reveal delay={0.1}>
-            <div className="empty-state mt-10">
-              <Award size={26} strokeWidth={1.5} className="shrink-0 text-(--color-accent-soft)" />
-              <p>Certifications will appear here as I earn them.</p>
-            </div>
-          </Reveal>
-        ) : (
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CERTIFICATIONS.map((certification, index) => (
-              <Reveal key={`${certification.title}-${certification.organization}`} delay={index * 0.06}>
-                <article className="surface-card h-full">
-                  {certification.image && (
-                    <img src={certification.image} alt={`${certification.title} certificate`} loading="lazy" className="mb-5 aspect-video w-full rounded-lg object-cover" />
-                  )}
-                  <h3 className="font-display text-base font-semibold text-(--color-ink)">{certification.title}</h3>
-                  <p className="mt-2 text-sm text-(--color-text-secondary)">{certification.organization}</p>
-                  <p className="mt-1 text-xs text-(--color-text-secondary)">{certification.date}</p>
-                  {certification.credentialUrl && (
-                    <a href={certification.credentialUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm text-(--color-accent-soft) hover:text-(--color-ink)">
-                      View credential <ExternalLink size={14} />
-                    </a>
-                  )}
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        )}
+        <div className={records.length === 1 ? "mt-7 credential-wide" : "mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3"}>
+          {records.map((record, i) => (
+            <Reveal key={record.credentialUrl} delay={Math.min(i, 3) * .07}>
+              <CredentialCard record={record} />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
+
+export function Certifications() { return <Credentials courses />; }
+export function Achievements() { return <Credentials courses={false} />; }

@@ -10,13 +10,16 @@ Harsha Bullavar is an engineering student exploring software development, inform
 - https://harsha-portfolio-seven-rho.vercel.app/
 
 ## Professional Profiles
-- LinkedIn: https://in.linkedin.com/in/harsha-bullavar
-- GitHub: https://github.com/Harry75736
+- LinkedIn: https://www.linkedin.com/in/harsha-bullavar
+- GitHub: https://github.com/harsha-bullavar
 
 ## Portfolio Sections
 - About: Personal introduction and background
 - Skills: Technical skills and tools
 - Projects: Personal and academic projects
-- Certifications: Verified certifications
+- Experience: Internship information
+- Certifications: Course completion certificates
+- Achievements: Hackathon and competition participation
 - Education: Academic background
+- Journey: Academic, project and professional milestones
 - Contact: Professional contact information

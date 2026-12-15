@@ -1,144 +1,116 @@
-import { ArrowUpRight, FolderGit2, Github } from "lucide-react";
-import { useState } from "react";
+﻿import { ArrowUpRight, Check, Github } from "lucide-react";
+import { flushSync } from "react-dom";
+import { useEffect, useState } from "react";
+import { ProjectGallery } from "../components/ProjectGallery";
 import { Reveal } from "../components/Reveal";
 import { projects, type Project } from "../data/projects";
+import "./Projects.css";
 
-const categories = [...new Set(projects.flatMap(({ category }) => category ? [category] : []))];
+const categories = [...new Set(projects.flatMap(p => p.category ? [p.category] : []))];
 
-function ProjectPreview({ title, subtitle, category, description }: Project) {
+function ProjectCard({ project }: { project: Project }) {
+  const { id, title, demo } = project;
   return (
-    <div className="relative flex min-h-52 items-end overflow-hidden border-b border-(--color-border) bg-[linear-gradient(135deg,var(--color-elevated),var(--color-background-secondary))] p-5 sm:p-6">
-      <div aria-hidden="true" className="absolute right-0 top-0 h-32 w-32 rounded-full border border-(--color-accent)/10 translate-x-1/3 -translate-y-1/3" />
-      <div aria-hidden="true" className="absolute right-8 top-8 h-16 w-16 rounded-full border border-(--color-accent)/10" />
-      <div className="relative max-w-xl">
-        {category && (
-          <p className="mb-3 text-[0.68rem] font-semibold tracking-[0.13em] text-(--color-accent-soft)">
-            {category.toUpperCase()}
-          </p>
-        )}
-        <h3 className="font-display text-2xl font-semibold tracking-tight text-(--color-ink) sm:text-3xl">
-          {title}
-        </h3>
-        {subtitle && (
-          <p className="mt-2 text-sm font-medium text-(--color-ink)">{subtitle}</p>
-        )}
-        <p className="mt-3 text-sm leading-7 text-(--color-text-secondary)">
-          {description}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  return (
-    <Reveal delay={Math.min(index, 3) * 0.06}>
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-(--color-border) bg-(--color-card) shadow-[0_12px_36px_rgba(1,7,19,0.16)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-(--color-accent)/55 hover:shadow-[0_20px_44px_rgba(22,67,145,0.2)]">
-        <ProjectPreview {...project} />
-        <div className="flex flex-1 flex-col p-5 sm:p-6">
-          {project.highlights && project.highlights.length > 0 && (
-            <ul aria-label="Key highlights" className="mt-4 flex flex-wrap gap-2">
-              {project.highlights.map((highlight) => (
-                <li key={highlight} className="rounded-md border border-(--color-accent)/20 bg-(--color-accent)/5 px-2.5 py-1 text-[0.68rem] font-medium text-(--color-text-secondary)">
-                  {highlight}
-                </li>
-              ))}
-            </ul>
-          )}
-          {project.technologies.length > 0 && (
-            <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-2">
-              {project.technologies.map((technology) => (
-                <li key={technology} className="rounded-full border border-(--color-border) bg-(--color-elevated)/55 px-3 py-1.5 text-xs font-medium text-(--color-text-secondary)">
-                  {technology}
-                </li>
-              ))}
-            </ul>
-          )}
-          {(project.githubUrl || project.liveUrl) && (
-            <div className="mt-auto flex flex-wrap gap-x-5 gap-y-3 border-t border-(--color-border) pt-5 sm:mt-6">
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-8 items-center gap-2 text-sm font-medium text-(--color-text-secondary) transition-colors hover:text-(--color-accent-soft)"
-                >
-                  <Github size={16} /> {project.githubLabel ?? "View Source Code"} <ArrowUpRight size={14} />
-                </a>
-              )}
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-8 items-center gap-2 text-sm font-medium text-(--color-text-secondary) transition-colors hover:text-(--color-accent-soft)"
-                >
-                  Live Demo <ArrowUpRight size={14} />
-                </a>
-              )}
-            </div>
-          )}
+    <article id={`project-${id}`} tabIndex={-1} aria-labelledby={`title-${id}`}
+      className="project-card scroll-mt-5" data-featured={!!demo}>
+      <div className="project-intro">
+        <div>
+          <p className="section-label">{demo && "FLAGSHIP / "}{project.category?.toUpperCase()}</p>
+          <h3 id={`title-${id}`} className="mt-3 font-display text-3xl font-bold tracking-tight">{title}</h3>
+          {project.subtitle && <p className="mt-2 font-medium">{project.subtitle}</p>}
+          <p className="mt-4 leading-7 text-(--color-text-secondary)">{project.description}</p>
+          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="action-button action-button-secondary mt-5"
+            aria-label={`View on GitHub: ${title}`}>
+            <Github size={17} aria-hidden="true" /> View on GitHub <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
         </div>
-      </article>
-    </Reveal>
+        <ProjectGallery project={project} />
+      </div>
+      {demo && (
+        <div className="demo-results">
+          <h4 className="section-label">SYNTHETIC DEMONSTRATION RESULTS</h4>
+          <dl>
+            {demo.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+      <div className="project-details">
+        <div>
+          <h4>{demo ? "Security capabilities" : "Key features"}</h4>
+          <ul className="mt-3 space-y-2">
+            {project.highlights?.map(item => (
+              <li key={item} className="flex gap-2">
+                <Check size={16} className="mt-1 shrink-0 text-(--color-accent-soft)" aria-hidden="true" />{item}
+              </li>
+            ))}
+          </ul>
+          <h4 className="mt-6">Technology stack</h4>
+          <ul className="project-stack">
+            {project.technologies.map(item => <li key={item}>{item}</li>)}
+          </ul>
+        </div>
+        <div className="space-y-4">
+          <div><h4>My contribution</h4><p>{project.contribution}</p></div>
+          <div><h4>Testing</h4><p>{project.testing}</p></div>
+          <div><h4>Limitations</h4><p>{project.limitations}</p></div>
+        </div>
+      </div>
+    </article>
   );
 }
 
 export function Projects() {
   const [category, setCategory] = useState<string | null>(null);
-  const visibleProjects = category === null ? projects : projects.filter((project) => project.category === category);
+  // A deep link may point to a card hidden by the current filter.
+  useEffect(() => {
+    function revealProject() {
+      const id = window.location.hash.slice(1);
+      if (!projects.some(project => id === "project-" + project.id)) return;
+      if (!document.getElementById(id)) flushSync(() => setCategory(null));
+      const card = document.getElementById(id);
+      card?.focus({ preventScroll: true });
+      card?.scrollIntoView({ block: "start" });
+    }
+    const frame = requestAnimationFrame(revealProject);
+    window.addEventListener("hashchange", revealProject);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", revealProject);
+    };
+  }, []);
 
+  function filterProjects(option: string | null) {
+    if (window.location.hash.startsWith("#project-")) {
+      history.replaceState(history.state, "", "#projects");
+    }
+    setCategory(option);
+  }
+
+  const visibleProjects = category === null ? projects : projects.filter((project) => project.category === category);
   return (
-    <section id="projects" className="px-6 py-20 md:px-12 md:py-24">
+    <section id="projects" className="section-space" aria-labelledby="projects-title">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="section-label">PROJECTS</p>
-          <h2 className="section-title">Made With Curiosity</h2>
+          <h2 id="projects-title" className="section-title">Selected work</h2>
         </Reveal>
-
-        {projects.length === 0 ? (
-          <Reveal delay={0.1}>
-            <div className="relative mt-10 overflow-hidden rounded-2xl border border-(--color-border) bg-(--color-card) p-6 shadow-[0_16px_44px_rgba(1,7,19,0.18)] sm:p-9 lg:p-11">
-              <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border border-(--color-accent)/10" />
-              <div aria-hidden="true" className="pointer-events-none absolute -right-7 -top-16 h-48 w-48 rounded-full border border-(--color-accent)/10" />
-              <div className="relative grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-12">
-                <div className="max-w-2xl">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-(--color-border) bg-(--color-elevated)/55 px-3 py-1.5 text-[0.68rem] font-semibold tracking-[0.13em] text-(--color-accent-soft)">
-                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-(--color-accent-soft)" />
-                    BUILDING IN PROGRESS
-                  </span>
-                  <p className="mt-5 text-lg font-medium leading-8 text-(--color-ink) sm:text-xl sm:leading-9">
-                    I&apos;m currently working on building practical projects. Stay tuned for what&apos;s coming next.
-                  </p>
-                </div>
-                <div aria-hidden="true" className="flex h-28 w-28 items-center justify-center rounded-3xl border border-(--color-border) bg-(--color-background-secondary) text-(--color-accent-soft) shadow-[inset_0_1px_rgba(255,255,255,0.025)] sm:h-32 sm:w-32">
-                  <FolderGit2 size={38} strokeWidth={1.2} />
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        ) : (
-          <>
-            <div role="group" aria-label="Filter projects" className="mt-8 flex flex-wrap gap-2">
-              {[null, ...categories].map((option) => (
-                <button
-                  key={option ?? "all"}
-                  type="button"
-                  aria-pressed={category === option}
-                  onClick={() => setCategory(option)}
-                  className="min-h-11 cursor-pointer rounded-full border border-(--color-border) bg-(--color-elevated)/55 px-3 text-sm font-medium text-(--color-text-secondary) transition-colors hover:text-(--color-accent-soft) aria-pressed:border-(--color-accent) aria-pressed:text-(--color-accent-soft)"
-                >
-                  {option ?? "All"}
-                </button>
-              ))}
-            </div>
-            <div className="mt-5 grid items-stretch gap-5 md:grid-cols-2 lg:gap-6">
-              {visibleProjects.map((project, index) => (
-                <ProjectCard key={project.id} project={project} index={index} />
-              ))}
-            </div>
-          </>
-        )}
+        <div role="group" aria-label="Filter projects" className="project-filters">
+          {[null, ...categories].map(option => (
+            <button key={option ?? "all"} type="button" aria-pressed={category === option}
+              aria-controls="project-list" onClick={() => filterProjects(option)}>
+              {option ?? "All"} <span>{projects.filter(p => !option || p.category === option).length}</span>
+            </button>
+          ))}
+        </div>
+        <p role="status" className="sr-only">Showing {visibleProjects.map(p => p.title).join(" and ")}</p>
+        <div id="project-list" className="grid gap-8">
+          {visibleProjects.map(project => <ProjectCard key={project.id} project={project} />)}
+        </div>
       </div>
     </section>
   );
