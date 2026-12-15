@@ -4,21 +4,35 @@ import { Hero } from "./sections/Hero";
 import { About } from "./sections/About";
 import { Skills } from "./sections/Skills";
 import { Projects } from "./sections/Projects";
-import { Certifications } from "./sections/Certifications";
+import { Journey, Experience } from "./sections/Journey";
+import { Certifications, Achievements } from "./sections/Certifications";
 import { Education } from "./sections/Education";
 import { Contact } from "./sections/Contact";
 import { Footer } from "./sections/Footer";
+import { FluidCursor } from "./components/FluidCursor";
 import { WelcomeIntro } from "./components/WelcomeIntro";
+import { initHover } from "./lib/hover";
 import { initLenis } from "./lib/lenis";
 
 export default function App() {
-  const [showIntro, setShowIntro] = useState(false);
+  useEffect(initHover, []);
+
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return sessionStorage.getItem("harsha-welcome-seen") !== "true";
+    } catch {
+      return true;
+    }
+  });
 
   useEffect(() => {
-    if (sessionStorage.getItem("harsha-welcome-seen") === "true") return;
-    sessionStorage.setItem("harsha-welcome-seen", "true");
-    setShowIntro(true);
-  }, []);
+    if (!showIntro) return;
+    try {
+      sessionStorage.setItem("harsha-welcome-seen", "true");
+    } catch {
+      // Storage may be blocked. The introduction can still finish normally.
+    }
+  }, [showIntro]);
 
   useEffect(() => {
     const cleanupLenis = initLenis();
@@ -27,18 +41,24 @@ export default function App() {
 
   return (
     <>
+      <FluidCursor />
       {showIntro && <WelcomeIntro onComplete={() => setShowIntro(false)} />}
-      <Nav />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Certifications />
-        <Education />
-        <Contact />
-      </main>
-      <Footer />
+      <div inert={showIntro} className="contents">
+        <Nav />
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Certifications />
+          <Achievements />
+          <Education />
+          <Journey />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </>
   );
 }

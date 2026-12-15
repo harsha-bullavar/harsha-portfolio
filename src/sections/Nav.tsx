@@ -1,15 +1,59 @@
+import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+
+const JOURNEY_LINKS = [
+  { label: "Experience", id: "experience" },
+  { label: "Certifications", id: "certifications" },
+  { label: "Achievements", id: "achievements" },
+  { label: "Education", id: "education" },
+  { label: "Timeline", id: "journey" },
+];
 
 const LINKS = [
   { label: "Home", id: "top" },
   { label: "About", id: "about" },
   { label: "Skills", id: "skills" },
   { label: "Projects", id: "projects" },
-  { label: "Certifications", id: "certifications" },
-  { label: "Education", id: "education" },
+  ...JOURNEY_LINKS,
   { label: "Contact", id: "contact" },
 ];
+
+function JourneyLinks({ active }: { active: string }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    function outside(event: PointerEvent) {
+      if (ref.current && !ref.current.contains(event.target as Node)) ref.current.open = false;
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, []);
+
+  return (
+    <details ref={ref} className="journey-nav"
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+      }}
+      onKeyDown={event => {
+        if (event.key === "Escape") {
+          event.currentTarget.open = false;
+          event.currentTarget.querySelector("summary")?.focus();
+        }
+      }}>
+      <summary data-active={JOURNEY_LINKS.some(link => link.id === active)}>
+        Journey <ChevronDown size={15} aria-hidden="true" />
+      </summary>
+      <div>
+        {JOURNEY_LINKS.map(link => (
+          <a key={link.id} href={"#" + link.id} aria-current={active === link.id ? "location" : undefined}
+            onClick={() => { if (ref.current) ref.current.open = false; }}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </details>
+  );
+}
 
 export function Nav() {
   const [active, setActive] = useState("top");
@@ -29,7 +73,7 @@ export function Nav() {
 
       LINKS.forEach(({ id }) => {
         const section = document.getElementById(id);
-        if (section && section.offsetTop <= marker) current = id;
+        if (section && section.getBoundingClientRect().top + window.scrollY <= marker) current = id;
       });
 
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
@@ -79,6 +123,10 @@ export function Nav() {
   useEffect(() => {
     if (!open) return;
 
+    const main = document.querySelector("main");
+    const footer = document.querySelector("footer");
+    if (main) main.inert = true;
+    if (footer) footer.inert = true;
     const previousOverflow = document.body.style.overflow;
     const previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
@@ -86,6 +134,8 @@ export function Nav() {
     window.requestAnimationFrame(() => firstMobileLinkRef.current?.focus());
 
     return () => {
+      if (main) main.inert = false;
+      if (footer) footer.inert = false;
       document.body.style.overflow = previousOverflow;
       document.documentElement.style.overflow = previousHtmlOverflow;
     };
@@ -105,31 +155,33 @@ export function Nav() {
   return (
     <header
       ref={headerRef}
-      className="fixed inset-x-0 top-0 z-50 h-[72px] border-b border-(--color-border)/75 bg-(--color-canvas)/90 px-4 shadow-[0_8px_30px_rgba(4,9,20,0.12)] backdrop-blur-xl sm:px-6 md:px-12"
+      className="site-header"
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between">
+      <div className="nav-bar">
         <a
           href="#top"
           onClick={closeMenu}
-          className="flex h-[72px] items-center font-display text-lg font-bold tracking-[0.08em] text-(--color-ink)"
-          aria-label="Harsha, home"
+          className="brand"
         >
-          HARSHA<span className="text-[#3478F6]">.</span>
+          <span className="monogram">HB</span>{" "}<span>Harsha Bullavar</span>
+          <span className="sr-only">Home</span>
         </a>
-        <nav aria-label="Main navigation" className="hidden h-[72px] items-center gap-7 lg:flex">
-          {LINKS.map(({ label, id }) => (
+        <nav aria-label="Main navigation" className="desktop-links hidden items-center lg:flex">
+          {LINKS.filter(link => !JOURNEY_LINKS.includes(link) || link.id === "journey").map(({ label, id }) => id === "journey" ? (
+            <JourneyLinks key={id} active={active} />
+          ) : (
             <a
               key={id}
               href={`#${id}`}
               aria-current={active === id ? "location" : undefined}
-              className={`relative flex h-full items-center text-xs font-semibold tracking-[0.01em] transition-colors duration-200 hover:text-[#60A5FA] ${
-                active === id ? "text-[#60A5FA]" : "text-(--color-text-secondary)"
+              className={`relative flex h-11 items-center text-sm font-semibold tracking-[0.01em] transition-colors duration-200 hover:text-(--color-accent-soft) ${
+                active === id ? "text-(--color-accent-soft)" : "text-(--color-text-secondary)"
               }`}
             >
               {label}
               <span
                 aria-hidden="true"
-                className={`absolute inset-x-0 bottom-0 h-[2px] origin-center bg-[#3478F6] transition-transform duration-200 ${
+                className={`absolute inset-x-1/4 bottom-0 h-[2px] rounded-full shadow-[0_0_9px_var(--color-accent)] origin-center bg-(--color-accent) transition-transform duration-200 ${
                   active === id ? "scale-x-100" : "scale-x-0"
                 }`}
               />
@@ -143,7 +195,7 @@ export function Nav() {
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
           aria-controls="mobile-navigation"
-          className="flex h-11 w-11 items-center justify-center rounded-xl border border-(--color-border) bg-(--color-card)/50 text-(--color-ink) transition-colors duration-200 hover:border-[#3478F6] lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-(--color-border) bg-(--color-card)/50 text-(--color-ink) transition-colors duration-200 hover:border-(--color-accent) lg:hidden"
         >
           <span className="relative block h-5 w-5" aria-hidden="true">
             <span
@@ -169,16 +221,17 @@ export function Nav() {
           <>
             <motion.button
               type="button"
+              tabIndex={-1}
               aria-label="Close navigation menu"
               initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.18 }}
               onClick={closeMenu}
-              className="fixed inset-x-0 bottom-0 top-[72px] z-[40] h-[calc(100vh-72px)] w-full cursor-default bg-[#050a14]/55 backdrop-blur-[2px] lg:hidden"
+              className="fixed inset-x-0 bottom-0 top-[72px] z-[40] h-[calc(100vh-72px)] w-full cursor-default bg-(--color-shadow)/55 backdrop-blur-[2px] lg:hidden"
             />
             <motion.nav
-              id="mobile-navigation"
+              id="mobile-navigation" data-lenis-prevent=""
               aria-label="Mobile navigation"
               initial={reduceMotion ? false : { opacity: 0, y: -12, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -196,14 +249,14 @@ export function Nav() {
                     aria-current={active === id ? "location" : undefined}
                     className={`flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-semibold transition-colors duration-200 hover:bg-(--color-elevated)/75 ${
                       active === id
-                        ? "bg-(--color-accent)/10 text-[#60A5FA]"
+                        ? "bg-(--color-accent)/10 text-(--color-accent-soft)"
                         : "text-(--color-text-secondary)"
                     }`}
                   >
                     {label}
                     <span
                       aria-hidden="true"
-                      className={`h-1.5 w-1.5 rounded-full bg-[#3478F6] transition-opacity ${
+                      className={`h-1.5 w-1.5 rounded-full bg-(--color-accent) transition-opacity ${
                         active === id ? "opacity-100" : "opacity-0"
                       }`}
                     />

@@ -1,0 +1,107 @@
+:root {
+  --hover-edge: var(--color-accent-soft);
+  --hover-ink: #e0f7ff;
+  --hover-tint: color-mix(in srgb, var(--color-accent) 12%, var(--color-background-secondary));
+  --hover-shadow: 0 0 18px color-mix(in srgb, var(--color-accent) 23%, transparent);
+}
+:root[data-theme="light"] {
+  --hover-edge: #0066bf;
+  --hover-ink: #092c50;
+  --hover-tint: #e4f3ff;
+  --hover-shadow: 0 3px 14px #0066bf26;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #hero-name:hover { animation: name-vibration 130ms linear infinite; }
+}
+@keyframes name-vibration {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-1px, .7px); }
+  40% { transform: translate(1.4px, -.6px); }
+  60% { transform: translate(-1.2px, -.8px); }
+  80% { transform: translate(.8px, 1px); }
+}
+
+/* Each corner consists of two independent strokes. Keep the active underline free. */
+:is(.desktop-links, #mobile-navigation, .site-footer nav) :is(a, summary) {
+  position: relative;
+  --bracket-x: -7px;
+  --bracket-y: 4px;
+  --stroke: linear-gradient(var(--hover-edge), var(--hover-edge));
+  transition: color .22s, text-shadow .22s;
+}
+:is(.desktop-links .journey-nav, #mobile-navigation) a {
+  --bracket-x: 2px;
+  --bracket-y: 2px;
+}
+:is(.desktop-links, #mobile-navigation, .site-footer nav) :is(a, summary)::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: var(--bracket-y) var(--bracket-x);
+  background:
+    var(--stroke) left top, var(--stroke) right top,
+    var(--stroke) left bottom, var(--stroke) right bottom,
+    var(--stroke) left top, var(--stroke) right top,
+    var(--stroke) left bottom, var(--stroke) right bottom;
+  background-repeat: no-repeat;
+  background-size: 9px 2px, 9px 2px, 9px 2px, 9px 2px,
+    2px 9px, 2px 9px, 2px 9px, 2px 9px;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px var(--glow));
+  transition: opacity .2s, transform .24s ease-out;
+}
+:is(.desktop-links, #mobile-navigation, .site-footer nav) :is(a, summary):is([data-hover], :focus-visible) {
+  color: var(--hover-ink);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--hover-edge) 40%, transparent);
+}
+:is(.desktop-links, #mobile-navigation, .site-footer nav) :is(a, summary):is([data-hover], :focus-visible)::before {
+  opacity: 1;
+}
+
+:is(.action-button, button:not(.identity-trigger, [tabindex="-1"]), .credential-preview,
+    .contact-profiles a, .skill-project, .journey-list a, .brand .monogram) {
+  transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s,
+    transform .18s, scale .14s, filter .2s;
+}
+
+:is(.action-button-secondary, button:not(.identity-trigger, [tabindex="-1"]), .credential-preview,
+    .contact-profiles a, .skill-project, .journey-list a):is([data-hover], :focus-visible) {
+  border-color: var(--hover-edge);
+  color: var(--hover-ink);
+  box-shadow: var(--hover-shadow);
+  background-color: var(--hover-tint);
+  background-image: radial-gradient(ellipse 6rem 4rem at var(--spot-x, 50%) var(--spot-y, 50%), var(--glow), transparent);
+}
+
+:is(.credential-preview, .project-cover):is([data-hover], :focus-visible) span {
+  color: var(--hover-ink);
+}
+.brand:is([data-hover], :focus-visible) .monogram {
+  color: var(--hover-ink);
+  border-color: var(--hover-edge);
+  background: var(--hover-tint);
+  box-shadow: var(--hover-shadow), inset 0 0 14px var(--glow);
+}
+:is(.contact-profiles a, .action-button-secondary) svg {
+  transition: filter .2s, scale .2s, color .2s, transform .2s;
+}
+:is(.contact-profiles a, .action-button-secondary):is([data-hover], :focus-visible) svg:first-child {
+  color: var(--hover-edge);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--hover-edge) 55%, transparent));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.desktop-links, #mobile-navigation, .site-footer nav) :is(a, summary):not([data-hover], :focus-visible)::before {
+    transform: scale(1.09, 1.22);
+  }
+  .action-button:is([data-hover], :focus-visible) { transform: translateY(-2px); }
+  .brand:is([data-hover], :focus-visible) .monogram,
+  .contact-profiles a:is([data-hover], :focus-visible) svg:first-child { scale: 1.08; }
+  :is(.action-button, button:not(.identity-trigger, [tabindex="-1"]), .credential-preview,
+      .contact-profiles a, .skill-project, .brand):active {
+    scale: .975;
+    filter: brightness(.94);
+    box-shadow: none;
+  }
+}

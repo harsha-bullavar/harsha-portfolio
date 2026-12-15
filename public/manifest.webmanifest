@@ -4,7 +4,7 @@
   "description": "Portfolio of Harsha Bullavar, an engineering student exploring information security and network security.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080e1c",
-  "theme_color": "#080e1c",
+  "background_color": "#050910",
+  "theme_color": "#050910",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

@@ -1,0 +1,95 @@
+﻿.skill-tabs {
+  position: relative;
+  display: flex;
+  gap: .375rem;
+  min-width: 0;
+  padding: .45rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-background-secondary);
+}
+
+.skill-tabs button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: .65rem;
+  padding: .8rem;
+  border-radius: .75rem;
+  border: 1px solid transparent;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+
+.skill-tabs svg { flex: none; }
+
+.skill-tabs [aria-selected="true"] {
+  color: var(--color-accent-soft);
+  border-color: var(--edge);
+  background: var(--glow);
+}
+
+.skill-card {
+  display: flex;
+  gap: .875rem;
+  padding: 1.125rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--color-elevated), var(--color-card));
+  border: 1px solid var(--color-border);
+  transition: border-color .2s;
+}
+
+.skill-card > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.625rem;
+  height: 2.625rem;
+  border: 1px solid var(--color-border);
+  border-radius: .8rem;
+  background: var(--glow);
+  color: var(--color-accent-soft);
+  transition: transform .2s;
+}
+
+.skill-card:hover { border-color: var(--edge); }
+
+.skill-project {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .25rem 1rem;
+  padding: 1rem;
+  border-radius: .75rem;
+  color: var(--color-text-secondary);
+  font-size: .875rem;
+  line-height: 1.6;
+}
+
+.skill-project strong, .skill-project svg { color: var(--color-accent-soft); }
+.skill-project svg { grid-column: 2; grid-row: 1 / 3; }
+
+@media (min-width: 40rem) {
+  .skill-project { grid-template-columns: 9rem 1fr auto; }
+  .skill-project svg { grid-area: auto; }
+}
+
+@media (min-width: 64rem) {
+  .skill-tabs { flex-direction: column; }
+  .skill-tabs button { min-height: 3.25rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill-panel, .skill-card { animation: skill-enter .26s ease-out backwards; }
+  .skill-card:hover > span { transform: translateY(-2px) rotate(-5deg); }
+  @keyframes skill-enter {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
