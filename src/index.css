@@ -425,6 +425,10 @@ body::before {
 }
 
 .portrait-layer { clip-path: inset(var(--hero-scan) 0 0); }
+.portrait-layer img {
+  object-fit: cover;
+  object-position: 50% 20%;
+}
 .hacker-layer { clip-path: inset(0 0 calc(100% - var(--hero-scan))); }
 
 .identity-frame > .scan-beam {

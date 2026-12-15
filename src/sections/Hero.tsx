@@ -3,7 +3,7 @@ import { useReducedMotion } from "motion/react";
 import { ArrowUpRight, Download, Mail, Pause, Play } from "lucide-react";
 
 import { GhostHud } from "./GhostHud";
-import portraitImage from "../assets/harsha-portrait.png";
+import portraitImage from "../assets/harsha-portrait.webp";
 import hackerImage from "../assets/hacker-mode.webp";
 
 const interests = ["Information Security Student", "Aspiring SOC Analyst", "Blue Team Enthusiast", "DFIR Enthusiast"];
@@ -44,7 +44,7 @@ function HeroIdentity() {
 
   const portrait = (
     <img src={portraitImage} alt="Portrait of Harsha Bullavar"
-      width={864} height={1152} fetchPriority="high" draggable={false} />
+      width={1512} height={2688} fetchPriority="high" draggable={false} />
   );
 
   return (
