@@ -23,7 +23,7 @@
   text-wrap: balance;
 }
 
-.contact-panel h2 span, .contact-profiles svg, .site-footer nav a:last-child {
+.contact-panel h2 span, .contact-profiles svg {
   color: var(--color-accent-soft);
 }
 
@@ -34,7 +34,7 @@
   color: var(--color-text-secondary);
 }
 
-.footer-signature, .site-footer nav, .site-footer > div {
+.footer-signature, .site-footer > div {
   display: flex;
   align-items: center;
   gap: .875rem;
@@ -69,19 +69,18 @@
   max-width: 72rem;
   margin: auto;
   justify-content: space-between;
-  flex-wrap: wrap;
 }
 
 .footer-signature .monogram { flex: none; font: 700 1.05rem var(--font-display); }
 .footer-signature p { font-weight: 600; }
 .footer-signature small { color: var(--color-text-secondary); font-size: .75rem; }
-.site-footer nav { flex-wrap: wrap; gap: .25rem 1.5rem; }
+.site-footer nav { flex: none; }
 .site-footer a {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
   min-height: 44px;
-  color: var(--color-text-secondary);
+  color: var(--color-accent-soft);
   transition: color .2s;
 }
 
@@ -91,7 +90,6 @@
 
 @media (width < 30rem) {
   .contact-profiles a { padding: .9rem; gap: .5rem; }
-  .site-footer nav { width: 100%; justify-content: space-between; column-gap: .75rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
