@@ -6,7 +6,7 @@ import { GhostHud } from "./GhostHud";
 import portraitImage from "../assets/hero-portrait.png";
 import hackerImage from "../assets/hacker-mode.webp";
 
-const interests = ["Information Security Student", "Aspiring SOC Analyst", "Blue Team Enthusiast", "DFIR Enthusiast"];
+const interests = ["Information Security Student", "Aspiring SOC Analyst", "Blue Team Enthusiast", "DFIR Enthusiast", "Full Stack Developer"];
 function CareerInterests() {
   const reduced = useReducedMotion();
   const [paused, setPaused] = useState(false);
