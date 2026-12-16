@@ -1,6 +1,6 @@
 ﻿import { ExternalLink } from "lucide-react";
 import { Reveal } from "../components/Reveal";
-import { CERTIFICATIONS, type Certification } from "../data/certifications";
+import { CERTIFICATIONS, isLearningCredential, type Certification } from "../data/certifications";
 
 function CredentialCard({ record }: { record: Certification }) {
   return (
@@ -23,15 +23,17 @@ function CredentialCard({ record }: { record: Certification }) {
 
 function Credentials({ courses }: { courses: boolean }) {
   const id = courses ? "certifications" : "achievements";
-  const records = CERTIFICATIONS.filter(c => (c.kind === "Course completion") === courses);
+  const records = CERTIFICATIONS
+    .filter(c => isLearningCredential(c) === courses)
+    .sort((a, b) => a.start.localeCompare(b.start));
   return (
     <section id={id} className={courses ? "section-space section-tint" : "section-space"} aria-labelledby={id + "-title"}>
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="section-label">{courses ? "CERTIFICATIONS" : "ACHIEVEMENTS"}</p>
-          <h2 className="section-title" id={id + "-title"}>{courses ? "Course certificates" : "Hackathons & competitions"}</h2>
+          <h2 className="section-title" id={id + "-title"}>{courses ? "Courses & workshops" : "Hackathons & competitions"}</h2>
         </Reveal>
-        <div className={records.length === 1 ? "mt-7 credential-wide" : "mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3"}>
+        <div className={records.length === 1 ? "mt-7 credential-wide" : "mt-7 grid gap-5 md:grid-cols-2"}>
           {records.map((record, i) => (
             <Reveal key={record.credentialUrl} delay={Math.min(i, 3) * .07}>
               <CredentialCard record={record} />
