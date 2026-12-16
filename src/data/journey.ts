@@ -1,4 +1,4 @@
-﻿import { CERTIFICATIONS } from "./certifications";
+﻿import { CERTIFICATIONS, isLearningCredential } from "./certifications";
 import { educationEntries } from "./portfolio";
 import { projects } from "./projects";
 
@@ -45,7 +45,7 @@ export const milestones: Milestone[] = [
   })),
   ...CERTIFICATIONS.map(c => ({
     start: c.start, title: c.title, detail: c.organization, kind: c.kind,
-    href: c.kind === "Course completion" ? "#certifications" : "#achievements",
+    href: isLearningCredential(c) ? "#certifications" : "#achievements",
   })),
   ...projects.flatMap(p => p.addedToPortfolio ? [{
     start: p.addedToPortfolio, title: p.title, detail: "Added to my portfolio", kind: "Project", href: "#project-" + p.id,

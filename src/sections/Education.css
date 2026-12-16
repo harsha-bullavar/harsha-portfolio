@@ -28,15 +28,17 @@
 }
 .academic-timeline { display: grid; gap: var(--gap); }
 .academic-timeline li { position: relative; }
-.academic-timeline li:not(:last-child)::before {
+.academic-timeline li::before {
   content: "";
   position: absolute;
   left: var(--rail);
-  top: 50%;
-  height: calc(100% + var(--gap));
+  top: calc(-1 * var(--gap));
+  bottom: 0;
   width: 1px;
   background: linear-gradient(var(--color-accent),var(--line) 40% 60%, var(--color-accent));
 }
+.academic-timeline li:first-child::before { top: 50%; }
+.academic-timeline li:last-child::before { bottom: 50%; }
 .academic-row {
   display: grid;
   grid-template-columns: var(--rail) 2.5rem minmax(0,1fr);
@@ -149,7 +151,8 @@
   .academic-row { grid-template-columns: var(--rail) 1.25rem minmax(0,1fr); row-gap: .75rem; }
   .academic-period { grid-column: 3; justify-self: start; margin: 0; font-size: .68rem; padding: .45rem .65rem; }
   .academic-node { grid-area: 1 / 2; }
-  .academic-timeline li:not(:last-child)::before { top: 1rem; }
+  .academic-timeline li:first-child::before { top: 1rem; }
+  .academic-timeline li:last-child::before { bottom: calc(100% - 1rem); }
   .academic-row article { grid-column: 3; grid-template-columns: 1fr 1fr; }
   .academic-info { grid-column: 1 / -1; padding: 1.1rem; }
   .academic-score { border: 0; text-align: left; padding: .8rem 0 1.25rem 1.1rem; }
