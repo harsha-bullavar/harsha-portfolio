@@ -7,6 +7,11 @@ import { projects, type Project } from "../data/projects";
 import "./Projects.css";
 
 const categories = [...new Set(projects.flatMap(p => p.category ? [p.category] : []))];
+const inProgress = "In Progress";
+
+function matchesFilter(project: Project, filter: string | null) {
+  return filter === inProgress ? !!project.development : !filter || project.category === filter;
+}
 
 function ProjectCard({ project }: { project: Project }) {
   const { id, title, demo } = project;
@@ -19,12 +24,32 @@ function ProjectCard({ project }: { project: Project }) {
           <h3 id={`title-${id}`} className="mt-3 font-display text-3xl font-bold tracking-tight">{title}</h3>
           {project.subtitle && <p className="mt-2 font-medium">{project.subtitle}</p>}
           <p className="mt-4 leading-7 text-(--color-text-secondary)">{project.description}</p>
-          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="action-button action-button-secondary mt-5"
+          {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="action-button action-button-secondary mt-5"
             aria-label={`View on GitHub: ${title}`}>
             <Github size={17} aria-hidden="true" /> View on GitHub <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+          </a>}
         </div>
-        <ProjectGallery project={project} />
+        {project.screenshots.length > 0 && <ProjectGallery project={project} />}
+        {project.development && (
+          <div className="rounded-2xl border border-(--color-border) bg-(--color-elevated) p-4 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="font-display font-semibold">Development phases</h4>
+              <span className="rounded-full bg-amber-400/10 px-3 py-1 text-xs font-semibold">
+                <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-amber-400" />
+                Under development
+              </span>
+            </div>
+            <ol className="mt-3 divide-y divide-(--color-border) text-sm">
+              {project.development.map(({ phase, name, status }) => (
+                <li key={phase} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3">
+                  <span className="w-7 shrink-0 font-mono text-(--color-text-secondary)">{phase}</span>
+                  <span className="min-w-0 flex-[1_1_9rem] wrap-anywhere">{name}</span>
+                  <span className={status === "Planned" ? "text-(--color-text-secondary)" : "text-(--color-accent-soft)"}>{status}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </div>
       {demo && (
         <div className="demo-results">
@@ -55,7 +80,7 @@ function ProjectCard({ project }: { project: Project }) {
           </ul>
         </div>
         <div className="space-y-4">
-          <div><h4>My contribution</h4><p>{project.contribution}</p></div>
+          {project.contribution && <div><h4>My contribution</h4><p>{project.contribution}</p></div>}
           <div><h4>Testing</h4><p>{project.testing}</p></div>
           <div><h4>Limitations</h4><p>{project.limitations}</p></div>
         </div>
@@ -91,7 +116,7 @@ export function Projects() {
     setCategory(option);
   }
 
-  const visibleProjects = category === null ? projects : projects.filter((project) => project.category === category);
+  const visibleProjects = projects.filter(project => matchesFilter(project, category));
   return (
     <section id="projects" className="section-space" aria-labelledby="projects-title">
       <div className="mx-auto max-w-6xl">
@@ -100,10 +125,10 @@ export function Projects() {
           <h2 id="projects-title" className="section-title">Selected work</h2>
         </Reveal>
         <div role="group" aria-label="Filter projects" className="project-filters">
-          {[null, ...categories].map(option => (
+          {[null, ...categories, inProgress].map(option => (
             <button key={option ?? "all"} type="button" aria-pressed={category === option}
               aria-controls="project-list" onClick={() => filterProjects(option)}>
-              {option ?? "All"} <span>{projects.filter(p => !option || p.category === option).length}</span>
+              {option ?? "All"} <span>{projects.filter(p => matchesFilter(p, option)).length}</span>
             </button>
           ))}
         </div>
