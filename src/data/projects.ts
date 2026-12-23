@@ -7,8 +7,9 @@ export type Project = {
   description: string;
   technologies: string[];
   highlights?: string[];
-  githubUrl: string;
-  contribution: string;
+  githubUrl?: string;
+  contribution?: string;
+  development?: { phase: string; name: string; status: "Complete" | "Testing" | "In progress" | "Planned" }[];
   testing: string;
   limitations: string;
   demo?: { value: number; label: string }[];
@@ -91,5 +92,55 @@ export const projects: Project[] = [
       "Responsive interface",
     ],
     githubUrl: "https://github.com/harsha-bullavar/Eco-Track",
+  },
+  {
+    id: "gmu-nexora",
+    title: "GMU NEXORA",
+    subtitle: "Academic Continuity and Knowledge Management Platform",
+    category: "Full-Stack Development",
+    description: "When faculty members leave, retire or transfer, departments can lose access to teaching materials and institutional knowledge. GMU NEXORA helps faculty share resources and hand over their work to colleagues.",
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Node.js", "Express.js", "PostgreSQL", "Supabase", "Git", "GitHub"],
+    screenshots: [],
+    development: [
+      { phase: "1", name: "Core academic platform", status: "Complete" },
+      { phase: "2", name: "Personal academic workspace", status: "Complete" },
+      { phase: "3.1", name: "Academic resource repository", status: "Complete" },
+      { phase: "3.2", name: "Multi-department administration", status: "Complete" },
+      { phase: "3.3", name: "Academic knowledge handover", status: "Testing" },
+      { phase: "3.4", name: "Academic archive", status: "Planned" },
+      { phase: "4", name: "Security, optimization and deployment", status: "Planned" },
+    ],
+    highlights: [
+      "Role-based portals and faculty directories",
+      "Departmental resource sharing and personal document management",
+      "Academic query assistant",
+      "Structured knowledge handover between faculty members",
+    ],
+    testing: "36 automated tests reported passing. The handover workflow is implemented and undergoing manual acceptance testing.",
+    limitations: "Runs locally. Production deployment is planned for Phase 4.",
+  },
+  {
+    id: "harry-voice-studio",
+    title: "Harry Voice Studio",
+    subtitle: "Local-first AI voice cloning and narration",
+    category: "Full-Stack Development",
+    description: "Turn long scripts into narration using a personal voice profile. Speech generation runs locally on the CPU without paid APIs.",
+    technologies: [
+      "Python 3.11", "Pocket TTS", "PyTorch (CPU)", "FastAPI", "SQLite", "FFmpeg",
+      "React", "TypeScript", "Vite", "Tailwind CSS", "Motion", "GitHub",
+    ],
+    screenshots: [],
+    development: [
+      { phase: "5A", name: "Full-stack narration app", status: "Complete" },
+      { phase: "5B", name: "Voice expression, accent accuracy and audio quality", status: "In progress" },
+    ],
+    highlights: [
+      "Generate long-form narration from personal voice profiles",
+      "Correct pronunciation and enhance generated audio",
+      "Revisit past generations and play audio with a waveform display",
+      "Export recordings as WAV or MP3",
+    ],
+    testing: "Phase 5A is complete. The full-stack application is functional and was verified manually.",
+    limitations: "Work continues on emotional expression, Indian accent accuracy and overall audio quality in Phase 5B.",
   },
 ];
