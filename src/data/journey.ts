@@ -43,10 +43,10 @@ export const milestones: Milestone[] = [
   ...educationEntries.map(e => ({
     start: e.start, title: e.qualification, detail: e.institution, kind: "Education", href: "#education",
   })),
-  ...CERTIFICATIONS.map(c => ({
+  ...CERTIFICATIONS.flatMap(c => c.start ? [{
     start: c.start, title: c.title, detail: c.organization, kind: c.kind,
     href: isLearningCredential(c) ? "#certifications" : "#achievements",
-  })),
+  }] : []),
   {
     start: "2026-12-10",
     title: "Eco-Track 2.0 — Project Evolution",
