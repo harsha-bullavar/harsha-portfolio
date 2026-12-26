@@ -15,7 +15,7 @@ function CredentialCard({ record }: { record: Certification }) {
         <p className="journey-label">{record.kind}</p>
         <h3 className="mt-2 font-display text-xl font-semibold leading-snug">{record.title}</h3>
         <p className="mt-3 text-sm leading-6">{record.organization}</p>
-        <p className="mt-1 text-sm leading-6 text-(--color-text-secondary)">{record.date}</p>
+        {record.date && <p className="mt-1 text-sm leading-6 text-(--color-text-secondary)">{record.date}</p>}
       </div>
     </article>
   );
@@ -25,7 +25,10 @@ function Credentials({ courses }: { courses: boolean }) {
   const id = courses ? "certifications" : "achievements";
   const records = CERTIFICATIONS
     .filter(c => isLearningCredential(c) === courses)
-    .sort((a, b) => a.start.localeCompare(b.start));
+    .sort((a, b) => {
+      if (!a.start || !b.start) return Number(!a.start) - Number(!b.start);
+      return a.start.localeCompare(b.start);
+    });
   return (
     <section id={id} className={courses ? "section-space section-tint" : "section-space"} aria-labelledby={id + "-title"}>
       <div className="mx-auto max-w-6xl">

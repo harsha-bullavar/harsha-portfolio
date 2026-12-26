@@ -1,8 +1,8 @@
 ﻿export type Certification = {
   title: string;
   organization: string;
-  date: string;
-  start: string;
+  date?: string;
+  start?: string;
   kind: "Course completion" | "Hackathon participation" | "Competition participation" | "Workshop attendance" | "Award";
   credentialUrl: string;
   image?: string;
@@ -79,5 +79,14 @@ export const CERTIFICATIONS: Certification[] = [
     start: "2025-09-29",
     kind: "Competition participation",
     credentialUrl: "/certifications/Harsha-BR-BIT-Ideathon-2025.pdf",
+  },
+  {
+    title: "Gemini for Bharat Challenge",
+    organization: "Sattva Human",
+    date: "December 12, 2026",
+    start: "2026-12-12",
+    kind: "Competition participation",
+    credentialUrl: "/certifications/Gemini-for-Bharat.pdf",
+    image: "/certifications/Gemini-for-Bharat.png",
   },
 ];
